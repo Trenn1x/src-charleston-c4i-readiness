@@ -1,0 +1,18 @@
+Subject: Systems Analyst III (North Charleston, ID 2026-11046) - Work Sample Submission
+
+Hello SRC Recruiting Team,
+
+I’m applying for the Systems Analyst III position in North Charleston (ID 2026-11046) and built a focused work sample aligned to the role’s core requirements around Navy C4I support, VDI/CDS operations, and RMF/DISA risk management.
+
+Project links:
+- GitHub repository: https://github.com/Trenn1x/src-charleston-c4i-readiness
+- Live demo: https://trenn1x.github.io/src-charleston-c4i-readiness/
+
+I attached a one-page summary describing what was built and how it maps to the role.
+
+If helpful, I can extend this into an ingest pipeline for scan outputs (ACAS/Nessus) and produce a control-family (RMF) remediation view.
+
+Thank you for your consideration.
+
+Thomas Verdier
+trenn1x@proton.me

@@ -1,0 +1,17 @@
+Subject: Request to Route: Systems Analyst III (North Charleston) Candidate Work Sample
+
+Hello Scientific Research Corporation Team,
+
+Please route this note to the hiring/recruiting team supporting the Systems Analyst III opening in North Charleston (ID 2026-11046).
+
+I prepared a role-specific work sample demonstrating readiness triage for Navy C4I environments with VDI/CDS and RMF-focused risk prioritization.
+
+Project links:
+- GitHub repository: https://github.com/Trenn1x/src-charleston-c4i-readiness
+- Live deployment: https://trenn1x.github.io/src-charleston-c4i-readiness/
+
+I attached a one-page summary for quick review.
+
+Thank you,
+Thomas Verdier
+trenn1x@proton.me
