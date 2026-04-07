@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C4I Readiness Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-top"></div>
+  <div class="ambient ambient-bottom"></div>
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Portfolio Artifact for SRC Systems Analyst III (North Charleston, ID 2026-11046)</p>
+      <h1>C4I Readiness Workbench</h1>
+      <p class="lede">
+        A zero-cost, browser-based triage utility for Navy C4I tactical environments.
+        It scores node readiness, flags RMF/DISA gaps, and outputs a prioritized remediation brief.
+      </p>
+    </div>
+    <div class="badge-wrap">
+      <span class="badge">VDI</span>
+      <span class="badge">CDS</span>
+      <span class="badge">RMF</span>
+      <span class="badge">DISA</span>
+      <span class="badge">NIWC Support</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <h2>1) Load Node Data</h2>
+      <p>Use the sample dataset or upload a CSV exported from your lab / reporting pipeline.</p>
+      <div class="button-row">
+        <button id="loadSampleBtn" class="btn">Load Sample Data</button>
+        <label class="btn btn-outline" for="fileInput">Upload CSV</label>
+        <input id="fileInput" type="file" accept=".csv" hidden />
+        <button id="analyzeBtn" class="btn btn-accent">Analyze Readiness</button>
+      </div>
+      <details>
+        <summary>Expected CSV Columns</summary>
+        <code>
+node_id,mission_area,criticality,os,patch_age_days,open_cat1,open_cat2,stig_compliance_pct,rmf_status,vdi_health,cds_path_verified,last_backup_days,latency_ms,packet_loss_pct
+        </code>
+      </details>
+      <textarea id="rawCsv" spellcheck="false" aria-label="CSV Input"></textarea>
+    </section>
+
+    <section class="panel metrics">
+      <h2>2) Mission Snapshot</h2>
+      <div class="metric-grid">
+        <article>
+          <h3>Mission Readiness</h3>
+          <p id="missionReadiness" class="metric-value">--</p>
+        </article>
+        <article>
+          <h3>High-Risk Nodes</h3>
+          <p id="highRiskCount" class="metric-value">--</p>
+        </article>
+        <article>
+          <h3>CDS Verification Gaps</h3>
+          <p id="cdsGapCount" class="metric-value">--</p>
+        </article>
+        <article>
+          <h3>Nodes Needing RMF Action</h3>
+          <p id="rmfActionCount" class="metric-value">--</p>
+        </article>
+      </div>
+      <div class="readiness-bar-wrap">
+        <div id="readinessBar" class="readiness-bar"></div>
+      </div>
+      <p id="snapshotNarrative" class="narrative">Run analysis to generate a readiness snapshot.</p>
+    </section>
+
+    <section class="panel">
+      <h2>3) Node Risk Matrix</h2>
+      <div class="table-wrap">
+        <table id="resultTable">
+          <thead>
+            <tr>
+              <th>Node</th>
+              <th>Mission Area</th>
+              <th>Criticality</th>
+              <th>Risk</th>
+              <th>Readiness</th>
+              <th>Top Trigger</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="6" class="empty">No analysis yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel remediation">
+      <h2>4) Remediation Plan</h2>
+      <ol id="remediationList">
+        <li>Analyze data to generate prioritized actions.</li>
+      </ol>
+      <div class="button-row">
+        <button id="exportBriefBtn" class="btn btn-outline">Export Brief (Markdown)</button>
+        <button id="exportCsvBtn" class="btn btn-outline">Export Prioritized CSV</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for role-fit demonstration: Systems Analyst III at Scientific Research Corporation (North Charleston).</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

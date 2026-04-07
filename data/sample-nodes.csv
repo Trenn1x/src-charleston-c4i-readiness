@@ -1,0 +1,9 @@
+node_id,mission_area,criticality,os,patch_age_days,open_cat1,open_cat2,stig_compliance_pct,rmf_status,vdi_health,cds_path_verified,last_backup_days,latency_ms,packet_loss_pct
+C4I-ALPHA-01,Surface Fleet,mission,RHEL9,9,0,1,96,ATO,99,true,2,68,0.2
+C4I-BRAVO-03,Intel Fusion,high,Windows Server 2022,34,1,3,82,INTERIM,90,false,14,142,2.6
+C4I-CHARLIE-07,Shore Comms,high,RHEL8,18,0,2,88,ATO,93,true,6,118,1.1
+C4I-DELTA-02,Air Defense,mission,Windows Server 2019,47,2,5,76,NOT_AUTHORIZED,85,false,19,171,3.8
+C4I-ECHO-05,Cyber Ops,medium,RHEL9,12,0,1,92,ATO,97,true,4,81,0.5
+C4I-FOXTROT-06,Logistics,medium,Windows Server 2022,25,0,4,84,INTERIM,91,true,11,126,1.7
+C4I-GOLF-08,Strike Group,mission,RHEL8,16,1,1,89,ATO,94,false,8,135,1.4
+C4I-HOTEL-04,ISR,high,Windows Server 2019,29,1,2,83,INTERIM,89,false,10,149,2.2
