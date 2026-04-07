@@ -199,13 +199,13 @@ function buildRemediations(scoredRows) {
 
   if (criticalNoAto.length) {
     actions.push(
-      `Escalate RMF authorization package updates for ${criticalNoAto.length} high-priority node(s) to reduce mission stop-risk.`
+      `Escalate RMF authorization package updates for ${criticalNoAto.length} high-priority node(s) to reduce service interruption risk.`
     );
   }
 
   const cdsGaps = scoredRows.filter((r) => !toBool(r.cds_path_verified));
   if (cdsGaps.length) {
-    actions.push(`Validate CDS trust path and transfer policy for ${cdsGaps.length} node(s) before next fleet synchronization.`);
+    actions.push(`Validate CDS trust path and transfer policy for ${cdsGaps.length} node(s) before the next release window.`);
   }
 
   const patchLag = scoredRows.filter((r) => asNumber(r.patch_age_days) > 21);
@@ -236,10 +236,10 @@ function renderMetrics(summary) {
   els.readinessBar.style.width = `${Math.max(0, Math.min(100, summary.missionReadiness))}%`;
 
   const narrative = summary.missionReadiness >= 85
-    ? "Readiness is stable. Keep RMF artifacts and CDS validation current to protect ATO confidence."
+    ? "Readiness is stable. Keep RMF artifacts and CDS validation current to preserve operational confidence."
     : summary.missionReadiness >= 70
-      ? "Readiness is moderate; targeted remediation on highest-risk nodes can quickly recover mission margin."
-      : "Readiness is degraded. Prioritize CAT I closure, RMF actions, and CDS verification for mission continuity.";
+      ? "Readiness is moderate; targeted remediation on highest-risk nodes can quickly recover operating margin."
+      : "Readiness is degraded. Prioritize CAT I closure, RMF actions, and CDS verification to stabilize operations.";
 
   els.snapshotNarrative.textContent = narrative;
 }
@@ -300,9 +300,9 @@ function exportBrief() {
     .map((row, idx) => `${idx + 1}. ${row.node_id} | ${row.mission_area} | Risk ${row.risk.toFixed(1)} | ${row.topTrigger}`)
     .join("\n");
 
-  const md = `# C4I Readiness Brief\n\n- Generated: ${new Date().toISOString()}\n- Scope: ${nodesState.analyzed.length} node(s)\n- Mission readiness: ${summary.missionReadiness.toFixed(1)}%\n- High-risk nodes: ${summary.highRiskCount}\n- CDS verification gaps: ${summary.cdsGapCount}\n- Nodes needing RMF action: ${summary.rmfActionCount}\n\n## Prioritized Actions\n${actions.map((a) => `- ${a}`).join("\n")}\n\n## Top Risk Nodes\n${topNodes}\n`;
+  const md = `# SentinelGrid Readiness Brief\n\n- Generated: ${new Date().toISOString()}\n- Scope: ${nodesState.analyzed.length} node(s)\n- Weighted readiness: ${summary.missionReadiness.toFixed(1)}%\n- High-risk nodes: ${summary.highRiskCount}\n- CDS verification gaps: ${summary.cdsGapCount}\n- Nodes needing RMF action: ${summary.rmfActionCount}\n\n## Prioritized Actions\n${actions.map((a) => `- ${a}`).join("\n")}\n\n## Top Risk Nodes\n${topNodes}\n`;
 
-  download("c4i-readiness-brief.md", md, "text/markdown");
+  download("sentinelgrid-readiness-brief.md", md, "text/markdown");
 }
 
 function exportPrioritizedCsv() {
@@ -329,7 +329,7 @@ function exportPrioritizedCsv() {
       lines.push(line);
     });
 
-  download("c4i-prioritized-nodes.csv", lines.join("\n"), "text/csv");
+  download("sentinelgrid-prioritized-nodes.csv", lines.join("\n"), "text/csv");
 }
 
 function runAnalysis() {

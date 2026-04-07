@@ -105,6 +105,11 @@ h1 {
   justify-content: end;
 }
 
+.badge-wrap-left {
+  justify-content: start;
+  margin-top: 0.8rem;
+}
+
 .badge {
   border: 1px solid var(--line);
   background: rgba(8, 26, 42, 0.8);
@@ -112,6 +117,36 @@ h1 {
   border-radius: 999px;
   padding: 0.35rem 0.65rem;
   font-size: 0.78rem;
+}
+
+.product-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem;
+  background: linear-gradient(160deg, rgba(9, 34, 52, 0.82), rgba(8, 20, 36, 0.82));
+}
+
+.product-card h2 {
+  margin-bottom: 0.6rem;
+}
+
+.product-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.product-card li {
+  margin-bottom: 0.52rem;
+  color: #dce9f8;
+  line-height: 1.4;
+}
+
+.mono {
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+  font-family: "IBM Plex Mono", monospace;
+  color: #b1d5f6;
+  font-size: 0.79rem;
 }
 
 .layout {
@@ -304,6 +339,29 @@ tr:nth-child(even) {
   line-height: 1.4;
 }
 
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.value-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.8rem;
+  background: rgba(2, 11, 19, 0.45);
+}
+
+.value-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.value-card p {
+  margin: 0;
+  color: #c6dbef;
+}
+
 footer {
   margin-top: 1.2rem;
   font-size: 0.8rem;
@@ -322,6 +380,10 @@ footer {
   .controls,
   .metrics {
     grid-column: span 12;
+  }
+
+  .value-grid {
+    grid-template-columns: 1fr;
   }
 }
 

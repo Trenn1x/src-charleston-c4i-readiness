@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C4I Readiness Workbench</title>
+  <title>SentinelGrid | Operational Readiness Intelligence</title>
+  <meta name="description" content="SentinelGrid is a browser-based readiness intelligence tool for secure network environments. Upload node posture data, prioritize risk, and export action-ready briefs." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -15,26 +16,35 @@
 
   <header class="hero">
     <div>
-      <p class="eyebrow">Portfolio Artifact for SRC Systems Analyst III (North Charleston, ID 2026-11046)</p>
-      <h1>C4I Readiness Workbench</h1>
+      <p class="eyebrow">Open-Source Ops Tooling</p>
+      <h1>SentinelGrid</h1>
       <p class="lede">
-        A zero-cost, browser-based triage utility for Navy C4I tactical environments.
-        It scores node readiness, flags RMF/DISA gaps, and outputs a prioritized remediation brief.
+        Operational readiness intelligence for secure, mission-critical networks.
+        Ingest node posture data, score readiness in seconds, and export prioritized remediation briefs.
       </p>
+      <div class="badge-wrap badge-wrap-left">
+        <span class="badge">Client-side only</span>
+        <span class="badge">CSV ingest</span>
+        <span class="badge">Risk matrix</span>
+        <span class="badge">Action briefs</span>
+      </div>
     </div>
-    <div class="badge-wrap">
-      <span class="badge">VDI</span>
-      <span class="badge">CDS</span>
-      <span class="badge">RMF</span>
-      <span class="badge">DISA</span>
-      <span class="badge">NIWC Support</span>
-    </div>
+
+    <aside class="product-card" aria-label="Product Summary">
+      <h2>What SentinelGrid Delivers</h2>
+      <ul>
+        <li>Fast triage for readiness, compliance, and availability gaps</li>
+        <li>Transparent scoring model you can tune for your environment</li>
+        <li>Exportable outputs for operations reviews and decision boards</li>
+      </ul>
+      <p class="mono">Time to first insight: &lt; 2 minutes with sample data</p>
+    </aside>
   </header>
 
   <main class="layout">
     <section class="panel controls">
       <h2>1) Load Node Data</h2>
-      <p>Use the sample dataset or upload a CSV exported from your lab / reporting pipeline.</p>
+      <p>Use the sample dataset or upload a CSV from your monitoring/reporting pipeline.</p>
       <div class="button-row">
         <button id="loadSampleBtn" class="btn">Load Sample Data</button>
         <label class="btn btn-outline" for="fileInput">Upload CSV</label>
@@ -51,10 +61,10 @@ node_id,mission_area,criticality,os,patch_age_days,open_cat1,open_cat2,stig_comp
     </section>
 
     <section class="panel metrics">
-      <h2>2) Mission Snapshot</h2>
+      <h2>2) Readiness Snapshot</h2>
       <div class="metric-grid">
         <article>
-          <h3>Mission Readiness</h3>
+          <h3>Weighted Readiness</h3>
           <p id="missionReadiness" class="metric-value">--</p>
         </article>
         <article>
@@ -66,7 +76,7 @@ node_id,mission_area,criticality,os,patch_age_days,open_cat1,open_cat2,stig_comp
           <p id="cdsGapCount" class="metric-value">--</p>
         </article>
         <article>
-          <h3>Nodes Needing RMF Action</h3>
+          <h3>RMF Action Needed</h3>
           <p id="rmfActionCount" class="metric-value">--</p>
         </article>
       </div>
@@ -100,7 +110,7 @@ node_id,mission_area,criticality,os,patch_age_days,open_cat1,open_cat2,stig_comp
     </section>
 
     <section class="panel remediation">
-      <h2>4) Remediation Plan</h2>
+      <h2>4) Prioritized Remediation Plan</h2>
       <ol id="remediationList">
         <li>Analyze data to generate prioritized actions.</li>
       </ol>
@@ -109,10 +119,28 @@ node_id,mission_area,criticality,os,patch_age_days,open_cat1,open_cat2,stig_comp
         <button id="exportCsvBtn" class="btn btn-outline">Export Prioritized CSV</button>
       </div>
     </section>
+
+    <section class="panel value-panel">
+      <h2>5) Why Teams Use SentinelGrid</h2>
+      <div class="value-grid">
+        <article class="value-card">
+          <h3>Rapid Operator Context</h3>
+          <p>Turn raw posture data into an immediate and readable operational picture.</p>
+        </article>
+        <article class="value-card">
+          <h3>Decision-Ready Outputs</h3>
+          <p>Share remediation priorities as markdown briefs and sorted CSV action lists.</p>
+        </article>
+        <article class="value-card">
+          <h3>Zero-Cost Deployment</h3>
+          <p>Run fully in-browser and host on GitHub Pages with no backend spend.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <p>Built for role-fit demonstration: Systems Analyst III at Scientific Research Corporation (North Charleston).</p>
+    <p>SentinelGrid is an open-source readiness intelligence utility for secure network operations teams.</p>
   </footer>
 
   <script src="app.js"></script>
